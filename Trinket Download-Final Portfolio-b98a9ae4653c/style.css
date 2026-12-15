@@ -1,0 +1,256 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Righteous&display=swap');
+
+/* Appearance */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101020;
+  color: #f4eaf5;
+  font-family: Montserrat, Arial, sans-serif;
+  line-height: 1.7;
+}
+a { color: #49f5df; text-underline-offset: 4px; }
+a:hover { color: #ff71b9; }
+a:focus-visible { outline: 2px solid #ffb77a; outline-offset: 5px; }
+
+/* Navigation */
+header {
+  background: #19162d;
+  border-bottom: 1px solid #ff71b9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px max(5%, calc((100% - 1100px) / 2));
+}
+.brand {
+  font-family: Righteous, Arial, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: #ff71b9;
+  text-decoration: none;
+}
+.brand span {
+  display: block;
+  color: #ccc4dd;
+  font: 500 0.68rem Montserrat, Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+nav { display: flex; flex-wrap: wrap; gap: 24px; }
+nav a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+nav a[aria-current="page"] {
+  color: #ff71b9;
+  border-bottom: 2px solid #ff71b9;
+}
+
+/* Main Content */
+main {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 32px 25px 42px;
+}
+section + section { margin-top: 28px; }
+h1, h2, h3 {
+  font-family: Righteous, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  margin: 12px 0 22px;
+  color: #fff;
+  letter-spacing: -2px;
+}
+h1 span { color: #49f5df; }
+h2 { font-size: 1.8rem; color: #ff71b9; margin: 8px 0 16px; }
+h3 { color: #49f5df; font-size: 1.2rem; margin: 12px 0; }
+p { margin: 0 0 14px; }
+.eyebrow, .tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffb77a;
+}
+.lead { max-width: 530px; color: #f3dfef; font-size: 1.1rem; margin-bottom: 22px; }
+
+/* About Me Banner */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: stretch;
+  min-height: 340px;
+  overflow: hidden;
+  background: #211936;
+  border: 1px solid #73446b;
+  border-radius: 16px;
+}
+.hero-copy { padding: 42px; min-width: 0; }
+.button {
+  display: inline-block;
+  color: #101020;
+  background: #49f5df;
+  padding: 12px 21px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+.button:hover { background: #ff71b9; color: #101020; }
+
+/* Sunset */
+.sunset {
+  position: relative;
+  min-height: 230px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#2b1d55, #8e4296 49%, #f77fa1 75%, #ffb77a);
+}
+.sun {
+  width: 65%;
+  max-width: 230px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: linear-gradient(#ffe5a5, #ffb77a, #ff71b9);
+  box-shadow: 0 0 50px rgba(255, 183, 122, 0.35);
+}
+.sunset::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: repeating-linear-gradient(0deg, #211936 0 7px, transparent 7px 15px);
+}
+.about { max-width: 850px; margin-top: 30px; }
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.skills .work-card:nth-child(2) { border-top-color: #ff71b9; }
+.skills .work-card p:last-child { margin-bottom: 0; color: #ded5e7; }
+
+/* My Work Layout */
+.page-title { border-bottom: 1px solid #73446b; padding: 20px 0; margin-bottom: 25px; }
+.my-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.my-work section { margin: 0; }
+.work-card {
+  width: 100%;
+  min-width: 0;
+  background: #1d192e;
+  border: 1px solid #4a3b61;
+  border-top: 2px solid #49f5df;
+  border-radius: 10px;
+  padding: 24px;
+}
+.work-card p:last-child { margin-bottom: 0; }
+
+/* Sunrise Mimosa */
+#mimosa-container {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 20px auto;
+  background: #103c3c;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#mimosa-container canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+}
+#mimosa-status { color: #ccc4dd; padding: 16px; text-align: center; }
+.star-label {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: lightblue;
+  font-size: 0.85rem;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* Project Embeds */
+iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #73446b;
+  border-radius: 8px;
+  background: #101020;
+  margin: 16px auto;
+}
+.art-frame { max-width: 760px; height: 420px; }
+.music-frame { height: 440px; margin: 20px 0; }
+
+/* R Data Visualizations */
+figure { width: 100%; max-width: 100%; min-width: 0; margin: 25px 0; padding: 0; }
+figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 16px auto;
+  border-radius: 8px;
+}
+figure h3 { margin-bottom: 16px; }
+figure + figure { border-top: 1px solid #4a3b61; padding-top: 25px; }
+figcaption { color: #ccc4dd; font-size: 0.95rem; line-height: 1.7; margin-top: 12px; }
+img { max-width: 100%; height: auto; }
+.source, .help { color: #ccc4dd; font-size: 0.85rem; margin-top: 18px; }
+
+/* Reflection and Closing */
+.closing, .reflection {
+  border-left: 4px solid #ff71b9;
+  background: #19162d;
+  padding: 24px;
+  border-radius: 6px;
+  margin-top: 30px;
+}
+
+/* Footer */
+footer {
+  background: #19162d;
+  color: #ccc4dd;
+  padding: 22px;
+  border-top: 1px solid #4a3b61;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Mobile Layout */
+@media (max-width: 650px) {
+  header { padding: 18px 16px; }
+  nav { gap: 16px; }
+  main { padding: 18px 16px 30px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding: 26px; }
+  .sunset { min-height: 200px; }
+  .sun { max-width: 150px; }
+  .my-work { gap: 20px; }
+  .work-card { padding: 16px; }
+  .art-frame { height: 320px; }
+  .music-frame { height: 400px; }
+  figure { margin: 20px 0; }
+  figcaption { font-size: 0.85rem; }
+  .reflection, .closing { padding: 18px; }
+}

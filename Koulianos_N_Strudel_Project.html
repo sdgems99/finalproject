@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strudel Collaboration Project</title>
+  <style>
+    :root{
+      --ink:#1E1919;
+      --paper:#F7F5F2;
+      --white:#FFFFFF;
+      --blue:#0061FF;
+      --blue-soft:#B4D0FF;
+      --yellow:#FFD24A;
+      --pink:#FFB4C8;
+      --green:#B4DC19;
+      --lavender:#C8AFF0;
+      --line:#CFCBC7;
+      --muted:#5E5A57;
+      --soft:#ECEAE7;
+      --danger:#B42318;
+      --success:#16794A;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45;}
+    .shell{max-width:980px;margin:0 auto;padding:28px 22px 64px;}
+    .hero{background:var(--blue);color:white;padding:34px 34px 30px;margin-bottom:24px;}
+    .eyebrow{margin:0 0 10px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+    h1{margin:0;font-size:clamp(2rem,5vw,3.4rem);line-height:1;letter-spacing:-0.03em;}
+    .hero p{max-width:760px;margin:16px 0 0;font-size:1.04rem;}
+    .notice{margin-top:20px;background:white;color:var(--ink);padding:17px 18px;border-left:8px solid var(--yellow);}
+    .notice strong{display:block;margin-bottom:4px;}
+    .section{background:var(--white);border:1px solid var(--line);padding:28px;margin:20px 0;}
+    .section.accent-blue{border-top:10px solid var(--blue-soft);}
+    .section.accent-pink{border-top:10px solid var(--pink);}
+    .section.accent-green{border-top:10px solid var(--green);}
+    .section.accent-lavender{border-top:10px solid var(--lavender);}
+    .section.accent-yellow{border-top:10px solid var(--yellow);}
+    .section-kicker{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;}
+    h2{margin:0 0 10px;font-size:1.7rem;line-height:1.15;letter-spacing:-0.02em;}
+    h3{margin:22px 0 8px;font-size:1.08rem;}
+    p{margin:8px 0 12px;}
+    .muted{color:var(--muted);}
+    .checklist{display:grid;gap:10px;margin-top:18px;}
+    .check-row{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--soft);}
+    .check-row:last-child{border-bottom:none;}
+    .check-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);}
+    .mini{font-size:.92rem;color:var(--muted);}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    label{display:block;font-weight:800;margin:18px 0 7px;}
+    .help{display:block;color:var(--muted);font-size:.92rem;font-weight:400;margin:0 0 8px;}
+    input[type="text"],input[type="url"],textarea{width:100%;border:1.5px solid var(--ink);background:white;color:var(--ink);font:inherit;padding:12px 13px;border-radius:0;}
+    textarea{min-height:118px;resize:vertical;}
+    textarea.code{min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.4;background:#FBFBFB;}
+    textarea.short{min-height:88px;}
+    input:focus,textarea:focus{outline:3px solid var(--blue-soft);border-color:var(--blue);}
+    .callout{background:#F3F0EC;padding:16px 18px;margin:18px 0 0;border-left:7px solid var(--ink);}
+    .technique-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;}
+    .technique-group{background:#F7F5F2;padding:16px;border-top:6px solid var(--blue-soft);}
+    .technique-group:nth-child(2){border-top-color:var(--pink);}
+    .technique-group:nth-child(3){border-top-color:var(--lavender);}
+    .technique-group h4{margin:0 0 12px;font-size:1rem;}
+    .technique-menu{display:grid;grid-template-columns:1fr;gap:0;margin-top:0;}
+    .technique-menu label{margin:0;font-weight:600;display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid var(--soft);}
+    .technique-menu label:last-child{border-bottom:none;}
+    .technique-menu input{margin-top:3px;accent-color:var(--blue);}
+    .technique-menu .mini{display:block;margin-top:2px;font-weight:400;}
+    .save-panel{background:var(--ink);color:white;padding:28px;margin-top:24px;}
+    .save-panel h2{color:white;}
+    button{border:0;border-radius:0;font:inherit;font-weight:800;padding:13px 17px;cursor:pointer;margin:8px 8px 0 0;}
+    .primary{background:var(--yellow);color:var(--ink);}
+    .secondary{background:white;color:var(--ink);}
+    .button-note{margin-top:14px;color:#D8D5D1;font-size:.92rem;max-width:760px;}
+    #status{margin-top:14px;font-weight:800;min-height:1.3em;}
+    #status.error{color:#FFB4A8;}
+    #status.success{color:#B8F2CE;}
+    .final-check{background:#FFF9E8;border:1px solid var(--line);padding:22px;margin-top:20px;}
+    .final-check h3{margin-top:0;}
+    @media (max-width:720px){.grid-2,.technique-groups{grid-template-columns:1fr;}.hero,.section,.save-panel{padding:22px;}}
+    @media print{body{background:white;}.shell{max-width:none;padding:0;}.hero{background:white!important;color:var(--ink)!important;border:1px solid var(--line);}.notice{border:1px solid var(--line);}.section,.save-panel{break-inside:avoid;}.save-panel{background:white!important;color:var(--ink)!important;border:1px solid var(--line);}.save-panel h2{color:var(--ink);}button,#status,.button-note{display:none!important;}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">INFO-I101 · Final Strudel Project</p>
+      <h1>Compose. Collaborate. Revise.</h1>
+      <p>Build an original Strudel composition, share it with a guest producer, and revise it in response to their feedback. This worksheet is your project record: you can work in it over time and submit the completed file in Canvas.</p>
+      <div class="notice"><strong>This file is supposed to open in your web browser.</strong>You do not need to know HTML, and you should not edit the code for this file. Open it in Chrome, Safari, Firefox, Edge, or another browser and type directly into the boxes below.</div>
+    </section>
+
+    <section class="section accent-yellow">
+      <p class="section-kicker">Before you begin</p>
+      <h2>What your final composition must include</h2>
+      <p>Use this checklist while you compose. These are the features your TA will look for in your <strong>revised/final composition</strong>.</p>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>At least one percussive track</strong><br><span class="mini">A track built primarily from percussion/drum sounds.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>At least one melodic track</strong><br><span class="mini">A track that uses pitched material such as notes or scale degrees.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>Clearly labeled tracks</strong><br><span class="mini">Use labels so the major parts of your composition are easy to identify in the code.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>A specified sound or instrument for pitched material</strong><br><span class="mini">Choose the sound rather than leaving the melodic material entirely at a default setting.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>Rhythmic patterning</strong><br><span class="mini">Your composition should use rhythmic notation/pattern structure rather than only a single unchanged event.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>At least one function chain with 3 or more elements</strong><br><span class="mini">For example, a pattern followed by multiple chained functions that transform or specify it.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>Variation over time</strong><br><span class="mini">Something should change across cycles rather than the same short pattern repeating identically forever.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>A variety of techniques from class</strong><br><span class="mini">Use several techniques from the labs. You will identify them later in this worksheet.</span></span></label>
+        <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span><strong>Working Strudel code</strong><br><span class="mini">Your final share link should open and the composition should run.</span></span></label>
+      </div>
+    </section>
+
+    <section class="section accent-blue">
+      <p class="section-kicker">Project information</p>
+      <h2>Start your project record</h2>
+      <div class="grid-2">
+        <div><label for="firstName">First name</label><input id="firstName" type="text" data-save="" autocomplete="given-name" value="Nicholas"></div>
+        <div><label for="lastName">Last name</label><input id="lastName" type="text" data-save="" autocomplete="family-name" value="Koulianos"></div>
+      </div>
+      <div class="callout">When you download a copy of this worksheet, your name will automatically be used to create a filename like <strong>Wood_S_Strudel_Project.html</strong>.</div>
+    </section>
+
+    <section class="section accent-pink">
+      <p class="section-kicker">Part 1 · Original composition</p>
+      <h2>Create your first complete version</h2>
+      <p>Before you meet with your guest producer, create a complete first version of your composition. It does not need to be your final version.</p>
+      <label for="originalCode">Original Strudel code</label><span class="help">Copy and paste the code for your original composition here.</span><textarea id="originalCode" class="code" data-save="" spellcheck="false" placeholder="// Paste your original Strudel code here">// FIDDEL TEMPLE
+
+setcps(0.35)
+
+stack(
+
+  // main drums
+  sound("bd ~ rim sd ~ [bd rim] ~ [sd oh]")
+.gain(0.55),
+
+  // soft backbeat
+  sound("&lt;~ cp ~ rim ~ cp [~rim] ~&gt;")
+.gain(0.2),
+
+  //fiddle
+  note("0 3 ~ C5 C4 ~ 1 2")
+.scale ("B2:minor")
+.sound("gm_fiddle")
+.gain(0.5),
+
+  //percussive organ
+  note("4 ~ 3 2 ~ 1 0 ~ 23 ~ 1 0 ~ 2 0")
+.scale("A3:minor")
+.sound("gm_percussive_organ")
+.gain(0.42),
+  
+)
+
+https://strudel.cc/#Ly8gUHJlYmFrZSBzY3JpcHQKLy8KLy8gVGhpcyBpcyBjb2RlIHRoYXQgaXMgbG9hZGVkIGJlZm9yZSB5b3VyIHBhdHRlcm4gaXMgcnVuLgovLyBZb3UgY2FuIHVzZSBpdCB0byBkZWZpbmUgY3VzdG9tIGZ1bmN0aW9ucyB0byB1c2UgaW4gYW55IHBhdHRlcm4uCi8vIAovLyBUaGlzIGlzIGFuIGluaXRpYWwgZXhhbXBsZSBzY3JpcHQuIFlvdSBjYW4gZWRpdCBpdCB0byBhZGQgCi8vIHlvdXIgb3duIGZ1bnRpb25zLgovLwovLyBUbyB1c2UgYSBzY3JpcHQgc2hhcmVkIGJ5IHNvbWUgb3RoZXIgdXNlciB5b3UgY2FuIHVzZQovLyB0aGUgaW1wb3J0LWJ1dHRvbiBvciBwYXN0ZSB0aGUgc2NyaXB0IGluIHRoaXMgZWRpdG9yLgoKY29uc3QgcmF0Y2hldCA9IHJlZ2lzdGVyKCdyYXRjaGV0JywgKHBhdCkgPT4gcGF0LnNvbWV0aW1lcyhwbHkoMikpKQoKLy8gRklEREVMIFRFTVBMRQoKc2V0Y3BzKDAuMzUpCgpzdGFjaygKCiAgLy8gbWFpbiBkcnVtcwogIHNvdW5kKCJiZCB%2BIHJpbSBzZCB%2BIFtiZCByaW1dIH4gW3NkIG9oXSIpCi5nYWluKDAuNTUpLAoKICAvLyBzb2Z0IGJhY2tiZWF0CiAgc291bmQoIjx%2BIGNwIH4gcmltIH4gY3AgW35yaW1dIH4%2BIikKLmdhaW4oMC4yKSwKCiAgLy9maWRkbGUKICBub3RlKCIwIDMgfiBDNSBDNCB%2BIDEgMiIpCi5zY2FsZSAoIkIyOm1pbm9yIikKLnNvdW5kKCJnbV9maWRkbGUiKQouZ2FpbigwLjUpLAoKICAvL3BlcmN1c3NpdmUgb3JnYW4KICBub3RlKCI0IH4gMyAyIH4gMSAwIH4gMjMgfiAxIDAgfiAyIDAiKQouc2NhbGUoIkEzOm1pbm9yIikKLnNvdW5kKCJnbV9wZXJjdXNzaXZlX29yZ2FuIikKLmdhaW4oMC40MiksCiAgCik%3D</textarea>
+      <div class="callout">Your TA will use this version as the “before” version when looking at your revision. The detailed technical checklist above will be assessed on your <strong>final revised composition</strong>.</div>
+    </section>
+
+    <section class="section accent-lavender">
+      <p class="section-kicker">Part 2 · Guest producer</p>
+      <h2>Get feedback from someone outside the class</h2>
+      <p>Share your original composition with a friend, roommate, family member, or another person who is not in this class. They do not need to know Strudel or how to code.</p>
+      <label for="collaboratorRole">Who was your guest producer?</label><span class="help">You can describe the relationship rather than giving their full name: friend, roommate, sibling, parent, etc.</span><input id="collaboratorRole" type="text" data-save="" placeholder="Example: roommate" value="Friend">
+      <label for="feedback">What did your guest producer notice, like, dislike, or suggest?</label><span class="help">Describe at least one specific reaction or suggestion that gave you something concrete to respond to.</span><textarea id="feedback" data-save="" placeholder="Example: They liked the bass line but thought the percussion became repetitive after a few cycles...">He thought the song sounded ok but it sounded very repetitive. He told me to add the "&lt;&gt;" for fiddle note, which made me realize that was the cause of the song sounding like a mess of instruments playing simultaneously. </textarea>
+      <label for="decision">What did you decide to try based on that conversation?</label><span class="help">State the change, experiment, addition, or removal you decided to make.</span><textarea id="decision" class="short" data-save="" placeholder="Example: We decided to make the hi-hat pattern change every other cycle and try a different synth on the melody...">The addition I made was the "&lt;&gt;" to the fiddle note. It made the instrument noticeably less repetitive and made the overall song sound remarkably better.</textarea>
+    </section>
+
+    <section class="section accent-green">
+      <p class="section-kicker">Part 3 · Revised composition</p>
+      <h2>Create and submit your final version</h2>
+      <label for="finalCode">Final Strudel code</label><span class="help">Copy and paste the complete code for your revised/final composition here.</span><textarea id="finalCode" class="code" data-save="" spellcheck="false" placeholder="// Paste your final Strudel code here">// FIDDEL TEMPLE
+
+setcps(0.35)
+
+stack(
+
+  // main drums
+  sound("bd ~ rim sd ~ [bd rim] ~ [sd oh]")
+.gain(0.55),
+
+  // soft backbeat
+  sound("&lt;~ cp ~ rim ~ cp [~rim] ~&gt;")
+.gain(0.2),
+
+  //fiddle
+  note("&lt;0 3 ~ C5 C4 ~ 1 2&gt;")
+.scale ("B2:minor")
+.sound("gm_fiddle")
+.gain(0.5),
+
+  //percussive organ
+  note("4 ~ 3 2 ~ 1 0 ~ 23 ~ 1 0 ~ 2 0")
+.scale("A3:minor")
+.sound("gm_percussive_organ")
+.gain(0.42),
+  
+)
+
+https://strudel.cc/#Ly8gUHJlYmFrZSBzY3JpcHQKLy8KLy8gVGhpcyBpcyBjb2RlIHRoYXQgaXMgbG9hZGVkIGJlZm9yZSB5b3VyIHBhdHRlcm4gaXMgcnVuLgovLyBZb3UgY2FuIHVzZSBpdCB0byBkZWZpbmUgY3VzdG9tIGZ1bmN0aW9ucyB0byB1c2UgaW4gYW55IHBhdHRlcm4uCi8vIAovLyBUaGlzIGlzIGFuIGluaXRpYWwgZXhhbXBsZSBzY3JpcHQuIFlvdSBjYW4gZWRpdCBpdCB0byBhZGQgCi8vIHlvdXIgb3duIGZ1bnRpb25zLgovLwovLyBUbyB1c2UgYSBzY3JpcHQgc2hhcmVkIGJ5IHNvbWUgb3RoZXIgdXNlciB5b3UgY2FuIHVzZQovLyB0aGUgaW1wb3J0LWJ1dHRvbiBvciBwYXN0ZSB0aGUgc2NyaXB0IGluIHRoaXMgZWRpdG9yLgoKY29uc3QgcmF0Y2hldCA9IHJlZ2lzdGVyKCdyYXRjaGV0JywgKHBhdCkgPT4gcGF0LnNvbWV0aW1lcyhwbHkoMikpKQoKLy8gRklEREVMIFRFTVBMRQoKc2V0Y3BzKDAuMzUpCgpzdGFjaygKCiAgLy8gbWFpbiBkcnVtcwogIHNvdW5kKCJiZCB%2BIHJpbSBzZCB%2BIFtiZCByaW1dIH4gW3NkIG9oXSIpCi5nYWluKDAuNTUpLAoKICAvLyBzb2Z0IGJhY2tiZWF0CiAgc291bmQoIjx%2BIGNwIH4gcmltIH4gY3AgW35yaW1dIH4%2BIikKLmdhaW4oMC4yKSwKCiAgLy9maWRkbGUKICBub3RlKCI8MCAzIH4gQzUgQzQgfiAxIDI%2BIikKLnNjYWxlICgiQjI6bWlub3IiKQouc291bmQoImdtX2ZpZGRsZSIpCi5nYWluKDAuNSksCgogIC8vcGVyY3Vzc2l2ZSBvcmdhbgogIG5vdGUoIjQgfiAzIDIgfiAxIDAgfiAyMyB%2BIDEgMCB%2BIDIgMCIpCi5zY2FsZSgiQTM6bWlub3IiKQouc291bmQoImdtX3BlcmN1c3NpdmVfb3JnYW4iKQouZ2FpbigwLjQyKSwKICAKKQ%3D%3D</textarea>
+      <h3>Which course techniques did you use?</h3>
+      <p class="muted">Check the techniques that appear in your final composition. You do not need to use every item on this list.</p>
+      <div class="technique-groups">
+        <div class="technique-group">
+          <h4>Rhythm &amp; Pattern</h4>
+          <div class="technique-menu">
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Rests / silence</strong><span class="mini">Leave space in a pattern using <code>~</code>.</span></span></label>
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Subdivisions</strong><span class="mini">Fit multiple events into one step using <code>[ ]</code>.</span></span></label>
+            <label><input type="checkbox" data-save=""><span><strong>Repetition</strong><span class="mini">Repeat an event or pattern using <code>*</code> or <code>!</code>.</span></span></label>
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Alternation across cycles</strong><span class="mini">Change what plays from one cycle to the next using <code>&lt; &gt;</code>.</span></span></label>
+            <label><input type="checkbox" data-save=""><span><strong>Held notes</strong><span class="mini">Extend a note using <code>_</code>.</span></span></label>
+          </div>
+        </div>
+
+        <div class="technique-group">
+          <h4>Pitch &amp; Sound</h4>
+          <div class="technique-menu">
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Named notes</strong><span class="mini">Specify pitches directly, e.g., <code>C4 E4 G4</code>.</span></span></label>
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Scale degrees / scales</strong><span class="mini">Create pitches from numbers using <code>.scale()</code>.</span></span></label>
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Choosing a sound / instrument</strong><span class="mini">Specify the sound of a pattern using <code>.sound()</code>.</span></span></label>
+            <label><input type="checkbox" data-save=""><span><strong>Imported samples</strong><span class="mini">Bring in an outside sample library using <code>samples()</code>.</span></span></label>
+          </div>
+        </div>
+
+        <div class="technique-group">
+          <h4>Algorithmic Manipulation</h4>
+          <div class="technique-menu">
+            <label><input type="checkbox" data-save="" checked="checked"><span><strong>Function chaining</strong><span class="mini">Apply multiple functions to one pattern, e.g., <code>note(...).scale(...).sound(...)</code>.</span></span></label>
+            <label><input type="checkbox" data-save=""><span><strong>Numerical pattern operations</strong><span class="mini">Transform number patterns using <code>.add()</code>, <code>.sub()</code>, <code>.mul()</code>, or <code>.div()</code>.</span></span></label>
+            <label><input type="checkbox" data-save=""><span><strong>Simultaneous pattern variations</strong><span class="mini">Use commas to create multiple versions of a pattern that play at the same time.</span></span></label>
+            <label><input type="checkbox" data-save=""><span><strong>Another technique from the labs</strong><span class="mini">Something else you learned in the Strudel labs—identify it below.</span></span></label>
+          </div>
+        </div>
+      </div>
+      <label for="techniqueWhere">Point out where you used several of these techniques.</label><span class="help">Briefly identify the relevant part of your code. You do not need to explain every line.</span><textarea id="techniqueWhere" data-save="" placeholder="Example: The drum track uses [] for subdivisions and &lt;&gt; to alternate patterns. The melody uses .scale() and .sound() in a function chain...">I added named notes for the fiddle instrument note to give the note a bit of flavor, function chaining for the percussive organ and the fiddle, and alternation across cycles for the fiddle and soft backbeat.</textarea>
+    </section>
+
+    <section class="section accent-blue">
+      <p class="section-kicker">Part 4 · Explain the revision</p>
+      <h2>Connect the feedback to the code</h2>
+      <label for="whatChanged">What did you change from the original version?</label><span class="help">Be specific. Your TA should be able to compare your original and final code and find the change you describe.</span><textarea id="whatChanged" data-save="" placeholder="Example: I changed the hi-hat from one repeated pattern to two patterns that alternate across cycles, and I changed the melody sound...">When my friend listened to the song, he didn't like how repetitive the song sounded. Once he told me to add the "&lt;&gt;" to the fiddle note, the song started playing one instrument at a time.</textarea>
+      <label for="whyChanged">How did those changes respond to your guest producer’s feedback?</label><span class="help">You do not need formal music terminology. Explain the connection in your own words.</span><textarea id="whyChanged" data-save="" placeholder="Example: They said the percussion felt repetitive, so alternating two patterns created more change over time...">The changes I made led to code that made my song actually sound like a real song rather than a bunch of instruments playing simultaneously, making that one change made the instruments.</textarea>
+      <label for="afterListening">After you listened to the revised version, did you keep the change, revise it again, or undo part of it? Why?</label><span class="help">The goal is not to prove that the new version is “better.” Show that you listened, evaluated the result, and made a decision.</span><textarea id="afterListening" data-save="" placeholder="Example: We kept the alternating drums but changed the new synth again because it covered up the bass line...">I kept the change because it made a significant difference and we both felt satisfied with the final product. I, especially, was really happy with how the song sounded. </textarea>
+    </section>
+
+    <section class="section accent-yellow">
+      <p class="section-kicker">Before you submit</p>
+      <h2>Final check</h2>
+      <div class="final-check">
+        <h3>Project record</h3>
+        <div class="checklist">
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>My first and last name are entered at the top.</span></label>
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>I included the original Strudel link and original code.</span></label>
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>I recorded specific feedback from my guest producer.</span></label>
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>I included the final Strudel link and final code.</span></label>
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>I identified course techniques used in my final composition.</span></label>
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>I explained what I changed and how it responded to the feedback.</span></label>
+          <label class="check-row"><input type="checkbox" data-save="" checked="checked"><span>I checked my final composition against the technical checklist at the top of this page.</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="save-panel">
+      <p class="section-kicker">Save your work</p>
+      <h2>Download a copy of your project record</h2>
+      <p>Click the button below to download a new copy of this HTML file with everything you have entered so far.</p>
+      <button class="primary" type="button" onclick="downloadCompletedFile()">Download My Project File</button>
+      <button class="secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
+      <div id="status" aria-live="polite" class=""></div>
+      <p class="button-note"><strong>Want to keep working later?</strong> Open your most recently downloaded copy in your browser and continue typing there. When you download again, your browser will save another copy rather than replacing the previous one. Keep the most recent copy and submit that version in Canvas.</p>
+    </section>
+  </main>
+
+  <script>
+    function filenameSafe(text){
+      return text.trim().replace(/[^a-zA-Z0-9'-]+/g,'').replace(/'+/g,'');
+    }
+    function syncFieldToClone(original, copy){
+      const tag = original.tagName.toLowerCase();
+      if(tag === 'textarea'){
+        copy.textContent = original.value;
+      } else if(tag === 'input'){
+        const type = (original.type || '').toLowerCase();
+        if(type === 'checkbox'){
+          if(original.checked){ copy.setAttribute('checked','checked'); }
+          else { copy.removeAttribute('checked'); }
+        } else {
+          copy.setAttribute('value', original.value);
+        }
+      }
+    }
+    function downloadCompletedFile(){
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const status = document.getElementById('status');
+      status.className = '';
+      if(!first || !last){
+        status.textContent = 'Please enter both your first and last name before downloading your project file.';
+        status.classList.add('error');
+        document.getElementById(!first ? 'firstName' : 'lastName').focus();
+        return;
+      }
+      const clone = document.documentElement.cloneNode(true);
+      const originals = document.querySelectorAll('[data-save]');
+      const copies = clone.querySelectorAll('[data-save]');
+      originals.forEach((field, i) => syncFieldToClone(field, copies[i]));
+      const cloneStatus = clone.querySelector('#status');
+      if(cloneStatus){ cloneStatus.textContent = ''; cloneStatus.className = ''; }
+      const firstInitial = filenameSafe(first).charAt(0).toUpperCase() || 'X';
+      const cleanLast = filenameSafe(last) || 'Student';
+      const filename = `${cleanLast}_${firstInitial}_Strudel_Project.html`;
+      const output = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([output], {type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = `Downloaded ${filename}. Open that downloaded copy next time you work on the project.`;
+      status.classList.add('success');
+    }
+  </script>
+
+
+</body></html>

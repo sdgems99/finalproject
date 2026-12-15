@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | Nicholas Koulianos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      Nicholas Koulianos
+      <span>Final Portfolio</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">About Me</a>
+      <a href="work.html" aria-current="page">My Work</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-title">
+      <p class="eyebrow">Projects from this semester</p>
+      <h1>My Work<span>.</span></h1>
+      <p class="lead">p5.js, Strudel, and R.</p>
+    </section>
+
+    <div class="my-work">
+      <!-- Project 1: Generative Artwork -->
+      <section class="work-card">
+        <p class="eyebrow">1. P5.js</p>
+        <h2>Sunrise Mimosa</h2>
+        <div id="mimosa-container" aria-label="Interactive Sunrise Mimosa artwork">
+          <p id="mimosa-status" role="status">Loading Sunrise Mimosa...</p>
+        </div>
+        <p class="help">Move your mouse horizontally to change the number of points and vertically to change their depth.</p>
+        <p><a href="mimosa.html" target="_blank" rel="noopener">Open My Generative Artwork &nearr;</a></p>
+        <p>When it came to Sunrise Mimosa, I wanted to create something visually simple yet stunning. My generative artwork is supposed to represent an interactive sun with multiple shades of blue. I designed a rotating and pulsating starburst that gives the user control over its geometry using mouse movement. When creating my generative art, I learned how combining repetition, mathematical concepts, and interactive programming can create a stunning experience with art.</p>
+      </section>
+
+      <!-- Project 2: Strudel Composition -->
+      <section class="work-card">
+        <p class="eyebrow">2. Strudel Song</p>
+        <h2>Fiddel Temple</h2>
+
+        <!-- Embedded Strudel Song -->
+        <iframe class="music-frame"
+                src="https://strudel.cc/#Ly8gUHJlYmFrZSBzY3JpcHQKLy8KLy8gVGhpcyBpcyBjb2RlIHRoYXQgaXMgbG9hZGVkIGJlZm9yZSB5b3VyIHBhdHRlcm4gaXMgcnVuLgovLyBZb3UgY2FuIHVzZSBpdCB0byBkZWZpbmUgY3VzdG9tIGZ1bmN0aW9ucyB0byB1c2UgaW4gYW55IHBhdHRlcm4uCi8vIAovLyBUaGlzIGlzIGFuIGluaXRpYWwgZXhhbXBsZSBzY3JpcHQuIFlvdSBjYW4gZWRpdCBpdCB0byBhZGQgCi8vIHlvdXIgb3duIGZ1bnRpb25zLgovLwovLyBUbyB1c2UgYSBzY3JpcHQgc2hhcmVkIGJ5IHNvbWUgb3RoZXIgdXNlciB5b3UgY2FuIHVzZQovLyB0aGUgaW1wb3J0LWJ1dHRvbiBvciBwYXN0ZSB0aGUgc2NyaXB0IGluIHRoaXMgZWRpdG9yLgoKY29uc3QgcmF0Y2hldCA9IHJlZ2lzdGVyKCdyYXRjaGV0JywgKHBhdCkgPT4gcGF0LnNvbWV0aW1lcyhwbHkoMikpKQoKLy8gRklEREVMIFRFTVBMRQoKc2V0Y3BzKDAuMzUpCgpzdGFjaygKCiAgLy8gbWFpbiBkcnVtcwogIHNvdW5kKCJiZCB%2BIHJpbSBzZCB%2BIFtiZCByaW1dIH4gW3NkIG9oXSIpCi5nYWluKDAuNTUpLAoKICAvLyBzb2Z0IGJhY2tiZWF0CiAgc291bmQoIjx%2BIGNwIH4gcmltIH4gY3AgW35yaW1dIH4%2BIikKLmdhaW4oMC4yKSwKCiAgLy9maWRkbGUKICBub3RlKCI8MCAzIH4gQzUgQzQgfiAxIDI%2BIikKLnNjYWxlICgiQjI6bWlub3IiKQouc291bmQoImdtX2ZpZGRsZSIpCi5nYWluKDAuNSksCgogIC8vcGVyY3Vzc2l2ZSBvcmdhbgogIG5vdGUoIjQgfiAzIDIgfiAxIDAgfiAyMyB%2BIDEgMCB%2BIDIgMCIpCi5zY2FsZSgiQTM6bWlub3IiKQouc291bmQoImdtX3BlcmN1c3NpdmVfb3JnYW4iKQouZ2FpbigwLjQyKSwKICAKKQ%3D%3D"
+                title="Fiddel Temple" 
+          allow="autoplay; fullscreen"
+          allowfullscreen>
+        </iframe>
+
+        <!-- Strudel Link -->
+        <p>
+          <a href="https://strudel.cc/#Ly8gUHJlYmFrZSBzY3JpcHQKLy8KLy8gVGhpcyBpcyBjb2RlIHRoYXQgaXMgbG9hZGVkIGJlZm9yZSB5b3VyIHBhdHRlcm4gaXMgcnVuLgovLyBZb3UgY2FuIHVzZSBpdCB0byBkZWZpbmUgY3VzdG9tIGZ1bmN0aW9ucyB0byB1c2UgaW4gYW55IHBhdHRlcm4uCi8vIAovLyBUaGlzIGlzIGFuIGluaXRpYWwgZXhhbXBsZSBzY3JpcHQuIFlvdSBjYW4gZWRpdCBpdCB0byBhZGQgCi8vIHlvdXIgb3duIGZ1bnRpb25zLgovLwovLyBUbyB1c2UgYSBzY3JpcHQgc2hhcmVkIGJ5IHNvbWUgb3RoZXIgdXNlciB5b3UgY2FuIHVzZQovLyB0aGUgaW1wb3J0LWJ1dHRvbiBvciBwYXN0ZSB0aGUgc2NyaXB0IGluIHRoaXMgZWRpdG9yLgoKY29uc3QgcmF0Y2hldCA9IHJlZ2lzdGVyKCdyYXRjaGV0JywgKHBhdCkgPT4gcGF0LnNvbWV0aW1lcyhwbHkoMikpKQoKLy8gRklEREVMIFRFTVBMRQoKc2V0Y3BzKDAuMzUpCgpzdGFjaygKCiAgLy8gbWFpbiBkcnVtcwogIHNvdW5kKCJiZCB%2BIHJpbSBzZCB%2BIFtiZCByaW1dIH4gW3NkIG9oXSIpCi5nYWluKDAuNTUpLAoKICAvLyBzb2Z0IGJhY2tiZWF0CiAgc291bmQoIjx%2BIGNwIH4gcmltIH4gY3AgW35yaW1dIH4%2BIikKLmdhaW4oMC4yKSwKCiAgLy9maWRkbGUKICBub3RlKCI8MCAzIH4gQzUgQzQgfiAxIDI%2BIikKLnNjYWxlICgiQjI6bWlub3IiKQouc291bmQoImdtX2ZpZGRsZSIpCi5nYWluKDAuNSksCgogIC8vcGVyY3Vzc2l2ZSBvcmdhbgogIG5vdGUoIjQgfiAzIDIgfiAxIDAgfiAyMyB%2BIDEgMCB%2BIDIgMCIpCi5zY2FsZSgiQTM6bWlub3IiKQouc291bmQoImdtX3BlcmN1c3NpdmVfb3JnYW4iKQouZ2FpbigwLjQyKSwKICAKKQ%3D%3D" 
+            target="_blank" 
+            rel="noopener">
+            Open and Play My Strudel Song &nearr;
+          </a>
+        </p>
+        <p>I composed an atmospheric instrumental using drums, fiddle, and percussive organ. After receiving feedback that the music sounded repetitive, I experimented with alternating the fiddle pattern across cycles to create more variation.
+        </p>
+        
+      </section>
+
+      <!-- Project 3: R Data Visualizations -->
+      <section class="work-card">
+        <p class="eyebrow">3. R Data Visualizations</p>
+        <h2>The Sopranos</h2>
+
+        <figure>
+          <h3>The Sopranos: Road to Ratings</h3>
+          <img src="graph-1.png" width="2016" height="1440" alt="Histogram of Sopranos episode ratings" loading="lazy">
+          <figcaption>This histogram displays the distribution of episode ratings from TVmaze. Most ratings were concentrated between 7.5 and 8.5. I learned how a few lower ratings can pull down the mean.</figcaption>
+        </figure>
+
+        <figure>
+          <h3>The Sopranos: From Associate to Captain</h3>
+          <img src="graph-2.png" width="2016" height="1440" alt="Line graph of Sopranos episode ratings" loading="lazy">
+          <figcaption>This line graph shows ratings across all 86 episodes. I found it interesting that Pine Barrens received the highest rating of 9.1 and Chasing It received the lowest rating of 6.7. I learned how a line graph can reveal trends and fluctuations.</figcaption>
+        </figure>
+
+        <figure>
+          <h3>The Sopranos: You Stay Within the Family</h3>
+          <img src="graph-3.png" width="2016" height="1440" alt="Bar graph comparing Sopranos episode descriptions" loading="lazy">
+          <figcaption>This bar graph compares the number of episode descriptions containing selected characters and themes. Tony appeared in 65 out of 86 descriptions, and I learned how R can convert written information into numerical data.</figcaption>
+        </figure>
+
+        <p class="source">Data provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a> under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0 license</a>.</p>
+      </section>
+    </div>
+
+    <!-- Reflection -->
+    <section class="reflection">
+      <p class="eyebrow">4. Looking Back</p>
+      <h2>Reflection</h2>
+      <p>The connection I saw within all my projects was the use of patterns. I used loops and mouse input in p5.js to alter visual patterns. In Strudel, I used alternating musical patterns to make my composition less repetitive, and in R, I identified patterns in television episode ratings and summaries.</p>
+      <p>These projects helped me develop my computational thinking and problem-solving skills by showing me how small changes in code can affect an outcome. I would like to continue exploring how programming can be used to combine creativity and data visualization.</p>
+      <a href="index.html">&larr; Back to About Me</a>
+    </section>
+  </main>
+  <footer>&copy; 2026 Nicholas Koulianos | INFO-I101</footer>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
